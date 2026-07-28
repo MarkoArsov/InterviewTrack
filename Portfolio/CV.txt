@@ -1,0 +1,191 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{article}
+
+% ---- ATS / Unicode text extraction (machine readable PDF) ----
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ---------------- Page geometry (tight like the PDF) ----------------
+\usepackage[
+  top=1.15cm,
+  bottom=1.10cm,
+  left=1.25cm,
+  right=1.25cm
+]{geometry}
+% ---------------- Fonts (Helvetica-like) ----------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------------- Utilities ----------------
+\usepackage[tracking=true]{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref} % ATS-friendly (no colored boxes)
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+
+\definecolor{ink}{RGB}{0,0,0}
+
+% ---------------- Global spacing tweaks ----------------
+\pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Slightly more readable (still 1 page; you mentioned bottom whitespace)
+\linespread{0.97}
+
+% Hyphenation/line-break stability (prevents ugly spacing jumps)
+\sloppy
+\hyphenpenalty=8000
+\exhyphenpenalty=8000
+\emergencystretch=1.2em
+
+% ---------------- Section style (ALL CAPS + thin rule) ----------------
+\newcommand{\cvsection}[1]{%
+  \vspace{7pt}%
+  {\fontsize{11.2}{12.2}\selectfont\bfseries\MakeUppercase{#1}}\par
+  \vspace{3pt}\hrule height 0.45pt \vspace{4pt}
+}
+
+% ---------------- Entry headers (match your PDF pattern) ----------------
+% line 1: org ...... dates
+% line 2: role ..... location
+\newcommand{\entryheader}[4]{%
+  {\itshape #1}\hfill{\itshape #2}\par
+  {\itshape #3}\hfill{\itshape #4}\par
+  \vspace{2pt}
+}
+
+\newcommand{\projectheader}[4]{%
+  {\itshape #1}\hfill{\itshape #2}\par
+  #3\hfill{\itshape #4}\par
+  \vspace{2pt}
+}
+
+% ---------------- Bullets (slightly more breathing room) ----------------
+\setlist[itemize]{
+  leftmargin=13pt,
+  label=\textbullet,
+  itemsep=2pt,
+  topsep=2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% ---------------- Header helpers ----------------
+\newcommand{\subtitletxt}[1]{%
+  {\fontsize{10.2}{11.2}\selectfont\bfseries\textls[220]{#1}}%
+}
+
+% Contact row with icons + text (ATS-friendly because text is present)
+\newcommand{\contactrow}{%
+  \vspace{5pt}%
+  \footnotesize
+  \noindent\begin{tabularx}{\textwidth}{@{}X X X X X@{}}
+    \raggedright \faGithub\ \href{https://github.com/MarkoArsov}{github/MarkoArsov} &
+    \centering \faLinkedin\ \href{https://www.linkedin.com/in/MarkoArsov}{linkedin/MarkoArsov} &
+    \centering \faGlobeEurope\ \href{https://markoarsov.com}{markoarsov.com} &
+    \centering \faPhone\ +389 71 781 281 &
+    \raggedleft \faEnvelope\ \href{mailto:arsovmarko@gmail.com}{arsovmarko@gmail.com}
+  \end{tabularx}%
+  \vspace{4pt}%
+}
+
+% ====================================================================
+\begin{document}
+
+% ---------------- Header (centered, tight) ----------------
+\begin{center}
+  {\fontsize{37}{38}\selectfont\bfseries MARKO ARSOV}\par
+  \vspace{2pt}
+  {\fontsize{12}{14}\selectfont\scshape software engineer and team lead}\par
+\end{center}
+
+\vspace{1pt}
+
+\contactrow
+
+% ================= WORK EXPERIENCE =================
+\cvsection{WORK EXPERIENCE}
+
+\entryheader{\textbf{actnation.io} (via MCA.dev)}{2022 - Present}{Software Engineer, Team Lead}{Remote}
+\begin{itemize}
+  \item \textbf{Led development of a fintech HR SaaS platform} for automated charity donations in \textbf{Denmark}, building \textbf{\textasciitilde70\%} of the platform before scaling the team and later managing 5 developers to deliver secure financial integrations and high-volume payment processing.
+  \item \textbf{Architected} and implemented a scalable \textbf{microservices backend using .NET Core, MS SQL, EF Core, and RabbitMQ}, making key technical decisions around \textbf{Database Design, Clean Layered Architecture, Domain-Driven Design, and Design Patterns}.
+  \item Developed and maintained \textbf{5 Angular (TypeScript) applications} within one \textbf{Nx workspace}, implementing modular architecture, reusable components, modules, libraries, services, and Nx generators; developed with support for \textbf{multiple languages} and locales.
+  \item \textbf{Integrated (REST, SFTP, SOAP)} with \textbf{Mastercard services, EntraID, payroll platforms, and finance systems}, enabling secure \textbf{bank transfers}, automated invoicing, payroll deductions, and employee management.
+  \item \textbf{Designed,} and managed end-to-end \textbf{CI/CD pipelines} with \textbf{Azure DevOps} and \textbf{Terraform (IaC)}, automating \textbf{builds, tests, and deployments} across multiple environments to accelerate release cycles, reduce errors, and improve overall system reliability.
+  \item \textbf{Configured and managed AWS cloud infrastructure}, leveraging \textbf{EC2, RDS, S3, CloudFront, MQ, SES, Route53, IAM, Elastic Beanstalk, and VPC} for compute, storage, networking, emails, events, security, and application hosting.
+  \item Configured and managed \textbf{Azure services}, including \textbf{Azure B2C} for identity management (authentication), \textbf{Key Vault} for secure credentials, \textbf{Blob Storage} for data storage, and \textbf{App Insights} for monitoring and analytics.
+  \item Served as technical lead and \textbf{SCRUM owner in an Agile environment}, collaborating with clients, investors, and stakeholders to shape product strategy while running \textbf{sprint ceremonies} (daily stand-ups, story planning, sprint retrospectives).
+  \item \textbf{Directly managed and mentored developers} and interns, providing guidance through one-on-one meetings, code reviews, pair programming, and performance reviews to promote growth, accountability, and technical excellence across the team.
+  \item Implemented \textbf{full testing pipeline (unit, integration, end-to-end)} with \textbf{500+ automated tests}, reducing manual QA time significantly.
+\end{itemize}
+
+\vspace{4pt}
+
+\entryheader{\textbf{MCA.dev}}{2022 - Present}{Software Engineer}{Hybrid}
+\begin{itemize}
+  \item Improved SQL database performance on a high-volume internal tool, using \textbf{indexing strategies} and \textbf{advanced query tuning} on millions of rows to reduce data retrieval times and enhance efficiency.
+  \item \textbf{Interviewed interns and junior developers}, refined the technical hiring process, and supported onboarding and mentorship.
+  \item Organized and delivered workshops, educational trainings, and technical presentations, ranging from product showcases to hands-on sessions such as \textbf{Spec-Driven Development} and \textbf{MCP Server} guides, which increased team productivity and efficiency.
+\end{itemize}
+
+\vspace{2pt}
+% ================= EDUCATION =================
+\cvsection{EDUCATION}
+
+{\itshape \textbf{Faculty of Computer Science and Engineering, Ss. Cyril and Methodius University}}\hfill{\itshape 2020 - 2024}\par
+Bachelor of Science in Software Engineering and Information Technologies\hfill{\itshape Skopje, North Macedonia}\par
+\vspace{2pt}
+\begin{itemize}
+  \item \textbf{GPA:} 9.3/10
+  \item Graduated with a thesis focused on designing and developing a software solution using \textbf{.NET Core} focused on \textbf{Software Architecture} principles and \textbf{Design Patterns} for scalability and maintainability, including extensive research on best practices.
+\end{itemize}
+
+\vspace{2pt}
+% ================= PROJECT HIGHLIGHTS =================
+\cvsection{PROJECT HIGHLIGHTS}
+
+\projectheader{\textbf{skopjeapartments.com}}{2024 - Present}{Skopje Real Estate Listings - Full Stack App with Data Extraction Pipeline}{\href{www.skopjeapartments.com}{\underline{www.skopjeapartments.com}}}
+\begin{itemize}
+  \item Designed and deployed a cloud-native real estate listings platform on \textbf{AWS}, integrating \textbf{React} (TypeScript), \textbf{Flask} (Python), \textbf{PostgreSQL}, \textbf{MongoDB}, \textbf{Docker}, and \textbf{AWS Lambda}, with \textbf{Nginx} reverse proxy and \textbf{HTTPS} for a secure, production-grade user experience.
+  \item Configured end-to-end \textbf{automated data pipelines} with \textbf{Apache Airflow} and Python to scrape, clean, and deduplicate property listings from multiple sources, which significantly reduced manual processing time and ensured data accuracy and consistency.
+  \item Implemented secure, user-friendly \textbf{authentication and authorization} using \textbf{Google Identity Services} with \textbf{JWT} for session management.
+\end{itemize}
+
+\vspace{4pt}
+
+\projectheader{\textbf{PawsyCare}}{2023 - 2024}{Pet Services - Cross-Platform Mobile App}{{\href{https://github.com/MarkoArsov/PawsyCare}{\underline{github.com/MarkoArsov/PawsyCare}}}}
+\begin{itemize}
+  \item Led development of a \textbf{cross-platform Flutter app with Firebase}, connecting pet owners to service providers (veterinarians, groomers), implemented features for appointment scheduling, real-time notifications, and integrated \textbf{Google Maps} for location-based services.
+\end{itemize}
+
+\vspace{4pt}
+
+\projectheader{\textbf{FindFun}}{2022 - 2023}{Events Management - Microservices Web App}{{\href{https://github.com/MarkoArsov/FindFun}{\underline{github.com/MarkoArsov/FindFun}}}}
+\begin{itemize}
+  \item Developed a \textbf{full-stack} event management app with \textbf{microservices architecture} using \textbf{Spring Boot (Java)}, \textbf{React (TypeScript)}, \textbf{OpenStreetMap}, and \textbf{PostgreSQL}, containerized all services with \textbf{Docker} and deployed to \textbf{Azure Container Registry}.
+\end{itemize}
+
+\vspace{4pt}
+Developed numerous \href{https://markoarsov.com}{\underline{additional projects}} primarily using \textbf{.NET Core}, \textbf{Spring Boot}, \textbf{Django}, \textbf{Flask}, \textbf{Node}, \textbf{React} and \textbf{Angular}, gaining broad full-stack experience 
+
+\vspace{2pt}
+% ================= SKILLS & INTERESTS =================
+\cvsection{SKILLS \& INTERESTS}
+
+\begin{itemize}
+  \item \textbf{Languages:} Python, C\#, JavaScript, TypeScript, Java, HTML, CSS, SQL, C, C++, Dart
+  \item \textbf{Frameworks:} .NET Core, ASP.NET, Angular, React, Django, Flask, Spring Boot, Flutter, Node.js, JQuery
+  \item \textbf{Technologies:} Git, Docker, EF Core, Dapper, Hangfire, LINQ, JSON, MS SQL, PostgreSQL, SQLite, MongoDB, Nx Workspace, Apache Airflow, Shell Script, SSH, Figma, Terraform, XML, Kubernetes, HTTP, REST APIs, SOAP, SFTP, Postman, OAuth, JWT, Selenium, Blazor, Pandas, NumPy, Redis, MCP Servers
+  \item \textbf{Cloud Services:} AWS (EC2, RDS, S3, CloudFront, MQ, SES, SNS, Lambda, Route53, IAM, Elastic Beanstalk, VPC), Azure (B2C auth, App Insights, Key Vault, Blob Storage, Container Registry, EntraID), GitHub, GitLab, Firebase, Firestore
+  \item \textbf{Additional Skills:} UI/UX Design, FinTech, Billing Systems, Payroll, Spec-Driven-Development, AI Tools and Agents, Communication, Project Management, Microservices, Scrum, Kanban, Jira, Asana, VitePress, Software Architecture and System Design, Coaching, Leadership, Recruitment, Adaptability
+  \item \textbf{Interests:} Weightlifting, Running, Swimming, Traveling, Hiking, Video Games, Films
+\end{itemize}
+
+\end{document}

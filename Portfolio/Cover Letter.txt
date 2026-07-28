@@ -1,0 +1,107 @@
+% !TEX TS-program = pdflatex
+\documentclass[10pt,a4paper]{article}
+
+% ---- ATS / Unicode text extraction (machine readable PDF) ----
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ---------------- Page geometry ----------------
+\usepackage[
+  top=1.15cm,
+  bottom=1.10cm,
+  left=1.3cm,
+  right=1.3cm
+]{geometry}
+
+% ---------------- Fonts (Helvetica-like) ----------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------------- Utilities ----------------
+\usepackage[tracking=true]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+
+% ---------------- Global spacing tweaks ----------------
+\pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{0.98}
+
+% Hyphenation / line-break stability
+\sloppy
+\hyphenpenalty=8000
+\exhyphenpenalty=8000
+\emergencystretch=1.2em
+
+% ---------------- Section style ----------------
+\newcommand{\cvsection}[1]{%
+  \vspace{7pt}%
+  {\fontsize{11.2}{12.2}\selectfont\bfseries\MakeUppercase{#1}}\par
+  \vspace{3pt}\hrule height 0.45pt \vspace{6pt}
+}
+
+% ---------------- Contact row ----------------
+\newcommand{\contactrow}{%
+  \vspace{5pt}%
+  \footnotesize
+  \noindent\begin{tabularx}{\textwidth}{@{}X X X X X@{}}
+    \raggedright \faGithub\ \href{https://github.com/MarkoArsov}{github/MarkoArsov} &
+    \centering \faLinkedin\ \href{https://www.linkedin.com/in/MarkoArsov}{linkedin/MarkoArsov} &
+    \centering \faGlobeEurope\ \href{https://markoarsov.com}{markoarsov.com} &
+    \centering \faPhone\ +389 71 781 281 &
+    \raggedleft \faEnvelope\ \href{mailto:arsovmarko@gmail.com}{arsovmarko@gmail.com}
+  \end{tabularx}%
+  \vspace{6pt}%
+}
+
+% ---------------- Letter typography ----------------
+\newcommand{\letterbody}[1]{%
+  {\fontsize{12}{15}\selectfont
+   \setlength{\parskip}{8pt}%
+   #1
+  }%
+}
+
+% ====================================================================
+\begin{document}
+
+% ---------------- Header ----------------
+\begin{center}
+  {\fontsize{37}{38}\selectfont\bfseries MARKO ARSOV}\par
+  \vspace{2pt}
+  {\fontsize{12}{14}\selectfont\scshape software engineer and team lead}\par
+\end{center}
+
+\vspace{1pt}
+\contactrow
+
+\cvsection{ABOUT ME}
+
+\letterbody{
+
+I enjoy working on real problems, making thoughtful technical decisions, and building software that genuinely helps teams move forward. I care about doing things well, both in the code and in how people work together, and I naturally take ownership of what I’m responsible for.
+
+I’ve been writing code since middle school, spending most of my free time behind a computer, and that excitement is still there. It’s what drives me to go beyond what’s expected and consistently look for better ways to build things.
+
+I started out with competitive programming and math competitions, mainly for the challenge of problem-solving. Over time, I realized I wanted to build software people actually use. That shift became clear when I started working on real systems and had to think about architecture, clean design, and long-term maintainability, not just making something work.
+
+In my professional work, being involved in the whole software development life cycle (backend, frontend, infrastructure, UI/UX, and DevOps) naturally led me into a leadership role. At actnation.io, I helped build the platform from the ground up and later led the engineering team, defining requirements, breaking down work, reviewing code, mentoring developers, and working closely with stakeholders.
+
+I introduced and adapted enterprise-level development practices in a startup environment, such as clear architecture boundaries, code review standards, and delivery processes, in a way that supported speed without unnecessary overhead. I also learned that managing people is harder than writing code, but also far more rewarding when done well.
+
+I’m a fast learner, highly adaptable, and I enjoy new challenges, especially working with technologies I haven’t used before. I work quickly, deliver solutions fast, and like experimenting with better tools and workflows. From managing developers, I’ve learned how to give clear direction, review work thoughtfully, and take responsibility for the final outcome, skills that translate well to working with AI tools and agents.
+
+Thank you for taking the time to read this. I’d be glad to talk about how I could contribute and support the team :) 
+
+Sincerely,
+
+Marko Arsov
+}
+
+\end{document}
